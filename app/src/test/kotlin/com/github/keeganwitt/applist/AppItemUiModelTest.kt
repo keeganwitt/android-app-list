@@ -2,10 +2,32 @@ package com.github.keeganwitt.applist
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class AppItemUiModelTest {
+    @Test
+    fun `scrollbar label follows the active alphabetical sort`() {
+        val item = AppItemUiModel("com.test.app", " instagram", "")
+        val locale = Locale.forLanguageTag("tr")
+
+        assertEquals("İ", item.scrollbarLabel(AppInfoField.APP_NAME, locale))
+        assertEquals("C", item.scrollbarLabel(AppInfoField.PACKAGE_NAME, locale))
+        assertNull(item.scrollbarLabel(AppInfoField.APK_SIZE, locale))
+    }
+
+    @Test
+    fun `scrollbar label supports numbers and supplementary letters and groups symbols`() {
+        val item = AppItemUiModel("com.test.app", "", "")
+
+        assertEquals("#", item.scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
+        assertEquals("#", item.copy(appName = "★ Test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
+        assertEquals("7", item.copy(appName = "7-Zip").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
+        assertEquals("𐐀", item.copy(appName = "𐐨 test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
+    }
+
     @Test
     fun `given AppItemUiModel, when created with all fields, then all fields are set correctly`() {
         val model =

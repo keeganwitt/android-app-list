@@ -92,8 +92,20 @@ class MainActivity :
 
     private fun setupRecyclerView() {
         appAdapter = AppAdapter(this)
-        binding.recyclerView.layoutManager = GridAutofitLayoutManager(this, 450)
-        binding.recyclerView.adapter = appAdapter
+        val layoutManager = GridAutofitLayoutManager(this, 450)
+        val recyclerView = binding.recyclerView
+        recyclerView.layoutManager = layoutManager
+        recyclerView.adapter = appAdapter
+
+        val scrollbar =
+            AppListScrollbar(recyclerView) {
+                val firstVisible = layoutManager.findFirstVisibleItemPosition()
+                val adapterPosition = recyclerView.findViewHolderForLayoutPosition(firstVisible)?.bindingAdapterPosition
+                val item = adapterPosition?.let(appAdapter.currentList::getOrNull)
+                item?.scrollbarLabel(latestState.selectedField, resources.configuration.locales[0])
+            }
+        recyclerView.addItemDecoration(scrollbar)
+        recyclerView.addOnItemTouchListener(scrollbar)
     }
 
     private fun setupViewModel() {
