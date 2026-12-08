@@ -14,6 +14,7 @@ import com.google.android.material.R as MaterialR
 
 internal class AppListScrollbar(
     recyclerView: RecyclerView,
+    private val adapter: RecyclerView.Adapter<*>,
     private val visibleLabel: () -> String?,
 ) : RecyclerView.ItemDecoration(),
     RecyclerView.OnItemTouchListener {
@@ -92,7 +93,7 @@ internal class AppListScrollbar(
                 val fraction = ((event.y - offset - thumbHalfHeight) / travel).coerceIn(0f, 1f)
                 when (fraction) {
                     0f -> recyclerView.scrollToPosition(0)
-                    1f -> recyclerView.scrollToPosition((recyclerView.adapter?.itemCount ?: return) - 1)
+                    1f -> recyclerView.scrollToPosition(adapter.itemCount - 1)
                     else -> {
                         val targetOffset = (fraction * scrollDistance).roundToInt()
                         recyclerView.scrollBy(0, targetOffset - recyclerView.computeVerticalScrollOffset())

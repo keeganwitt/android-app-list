@@ -41,7 +41,7 @@ class AppListScrollbarTest {
         recyclerView = RecyclerView(context)
         layoutManager = LinearLayoutManager(context)
         recyclerView.layoutManager = layoutManager
-        recyclerView.adapter =
+        val adapter =
             object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                 override fun onCreateViewHolder(
                     parent: ViewGroup,
@@ -59,8 +59,9 @@ class AppListScrollbarTest {
 
                 override fun getItemCount(): Int = this@AppListScrollbarTest.itemCount
             }
+        recyclerView.adapter = adapter
         scrollbar =
-            AppListScrollbar(recyclerView) {
+            AppListScrollbar(recyclerView, adapter) {
                 if (showLetter) ('A' + layoutManager.findFirstVisibleItemPosition()).toString() else null
             }
         recyclerView.addItemDecoration(scrollbar)
@@ -72,7 +73,9 @@ class AppListScrollbarTest {
     fun `drag changes the visible row and shows its letter until release`() {
         val canvas = mockk<Canvas>(relaxed = true)
         val thumbX = recyclerView.width - dp(24f)
-        assertFalse(interceptsDown(dp(100f)))
+        assertFalse(intercepts(MotionEvent.ACTION_DOWN, dp(100f), dp(24f)))
+        assertFalse(intercepts(MotionEvent.ACTION_DOWN, thumbX, dp(100f)))
+        assertFalse(intercepts(MotionEvent.ACTION_MOVE, thumbX, dp(24f)))
         assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
         scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
         verify(exactly = 1) { canvas.drawText("A", any(), any(), any()) }
@@ -96,6 +99,9 @@ class AppListScrollbarTest {
         recyclerView.layoutDirection = View.LAYOUT_DIRECTION_RTL
         val thumbX = dp(24f)
         assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
+        val canvas = mockk<Canvas>(relaxed = true)
+        scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
+        verify { canvas.drawText("A", dp(52f), any(), any()) }
         touch(MotionEvent.ACTION_MOVE, thumbX, recyclerView.height.toFloat())
         layoutList()
         assertEquals(itemCount - 1, layoutManager.findLastVisibleItemPosition())
@@ -110,15 +116,45 @@ class AppListScrollbarTest {
         itemCount = 1
         recyclerView.adapter?.notifyDataSetChanged()
         layoutList()
+        assertThumbUnavailable()
+    }
+
+    @Test
+    fun `thumb disappears when the viewport becomes too short during a drag`() {
+        val thumbX = recyclerView.width - dp(24f)
+        assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
+        layoutList(heightDp = 40f)
+        touch(MotionEvent.ACTION_MOVE, thumbX, dp(32f))
+        assertEquals(0, layoutManager.findFirstVisibleItemPosition())
+        touch(MotionEvent.ACTION_CANCEL, thumbX, dp(32f))
+        assertThumbUnavailable()
+    }
+
+    @Test
+    fun `drag stops scrolling when filtered results fit on screen`() {
+        val thumbX = recyclerView.width - dp(24f)
+        assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
+        itemCount = 1
+        recyclerView.adapter?.notifyDataSetChanged()
+        layoutList()
+        touch(MotionEvent.ACTION_MOVE, thumbX, dp(500f))
+        assertEquals(0, layoutManager.findFirstVisibleItemPosition())
+
+        withTouch(MotionEvent.ACTION_POINTER_UP, thumbX, dp(500f)) { scrollbar.onTouchEvent(recyclerView, it) }
+        touch(MotionEvent.ACTION_UP, thumbX, dp(500f))
+        assertThumbUnavailable()
+    }
+
+    private fun assertThumbUnavailable() {
         val canvas = mockk<Canvas>(relaxed = true)
         scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
         verify(exactly = 0) { canvas.drawRoundRect(any(), any(), any(), any(), any(), any(), any()) }
-        assertFalse(interceptsDown(recyclerView.width - dp(24f)))
+        assertFalse(intercepts(MotionEvent.ACTION_DOWN, recyclerView.width - dp(24f), dp(24f)))
     }
 
-    private fun layoutList() {
+    private fun layoutList(heightDp: Float = 600f) {
         val width = dp(360f).roundToInt()
-        val height = dp(600f).roundToInt()
+        val height = dp(heightDp).roundToInt()
         recyclerView.measure(
             View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
@@ -128,23 +164,27 @@ class AppListScrollbarTest {
 
     private fun dp(value: Float): Float = value * recyclerView.resources.displayMetrics.density
 
-    private fun interceptsDown(x: Float): Boolean {
-        val event = MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, x, dp(24f), 0)
-        return try {
-            scrollbar.onInterceptTouchEvent(recyclerView, event)
-        } finally {
-            event.recycle()
-        }
-    }
+    private fun intercepts(
+        action: Int,
+        x: Float,
+        y: Float,
+    ): Boolean = withTouch(action, x, y) { scrollbar.onInterceptTouchEvent(recyclerView, it) }
 
     private fun touch(
         action: Int,
         x: Float,
         y: Float,
-    ): Boolean {
+    ): Boolean = withTouch(action, x, y, recyclerView::dispatchTouchEvent)
+
+    private fun <T> withTouch(
+        action: Int,
+        x: Float,
+        y: Float,
+        handle: (MotionEvent) -> T,
+    ): T {
         val event = MotionEvent.obtain(0, 0, action, x, y, 0)
         return try {
-            recyclerView.dispatchTouchEvent(event)
+            handle(event)
         } finally {
             event.recycle()
         }

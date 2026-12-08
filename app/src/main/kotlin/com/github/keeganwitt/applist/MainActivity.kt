@@ -98,7 +98,7 @@ class MainActivity :
         recyclerView.adapter = appAdapter
 
         val scrollbar =
-            AppListScrollbar(recyclerView) {
+            AppListScrollbar(recyclerView, appAdapter) {
                 val firstVisible = layoutManager.findFirstVisibleItemPosition()
                 val adapterPosition = recyclerView.findViewHolderForLayoutPosition(firstVisible)?.bindingAdapterPosition
                 val item = adapterPosition?.let(appAdapter.currentList::getOrNull)
