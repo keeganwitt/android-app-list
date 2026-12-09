@@ -2,6 +2,7 @@ package com.github.keeganwitt.applist
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.RectF
 import android.view.ContextThemeWrapper
 import android.view.MotionEvent
 import android.view.View
@@ -95,7 +96,15 @@ class AppListScrollbarTest {
         assertFalse(intercepts(MotionEvent.ACTION_MOVE, thumbX, dp(24f)))
         assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
         scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
-        verify(exactly = 1) { canvas.drawText("A", any(), any(), any()) }
+        verify(exactly = 1) { canvas.drawText("A", thumbX - dp(60f), any(), any()) }
+        verify(exactly = 2) {
+            canvas.drawRoundRect(
+                match<RectF> { it.right == thumbX - dp(36f) && it.height() == dp(48f) },
+                dp(24f),
+                dp(24f),
+                any(),
+            )
+        }
 
         touch(MotionEvent.ACTION_MOVE, thumbX, recyclerView.height / 2f)
         assertTrue(layoutManager.findFirstVisibleItemPosition() > 0)
@@ -118,7 +127,7 @@ class AppListScrollbarTest {
         assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
         val canvas = mockk<Canvas>(relaxed = true)
         scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
-        verify { canvas.drawText("A", dp(52f), any(), any()) }
+        verify { canvas.drawText("A", dp(84f), any(), any()) }
         touch(MotionEvent.ACTION_MOVE, thumbX, recyclerView.height.toFloat())
         layoutList()
         assertEquals(itemCount - 1, layoutManager.findLastVisibleItemPosition())

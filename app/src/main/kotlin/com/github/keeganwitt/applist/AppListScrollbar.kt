@@ -2,6 +2,7 @@ package com.github.keeganwitt.applist
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.RectF
 import android.text.TextPaint
 import android.text.TextUtils
 import android.util.TypedValue
@@ -22,16 +23,23 @@ internal class AppListScrollbar(
     RecyclerView.OnItemTouchListener {
     private val metrics = recyclerView.resources.displayMetrics
     private val thumbColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOutline)
-    private val bubbleColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorPrimaryContainer)
-    private val labelColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOnPrimaryContainer)
+    private val bubbleColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorSurfaceContainerLowest)
+    private val labelColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOnSurface)
     private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val outlinePaint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOutlineVariant)
+            style = Paint.Style.STROKE
+            strokeWidth = metrics.density
+        }
+    private val bubbleBounds = RectF()
     private val edgeInset = 24 * metrics.density
     private val thumbHalfWidth = 2 * metrics.density
     private val thumbHalfHeight = 24 * metrics.density
-    private val bubbleRadius = 20 * metrics.density
-    private val bubbleGap = 8 * metrics.density
-    private val labelPadding = 8 * metrics.density
-    private val labelSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20f, metrics)
+    private val bubbleRadius = 24 * metrics.density
+    private val bubbleGap = 36 * metrics.density
+    private val labelPadding = 10 * metrics.density
+    private val labelSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 22f, metrics)
     private var dragOffset: Float? = null
 
     override fun onDrawOver(
@@ -58,7 +66,7 @@ internal class AppListScrollbar(
         if (dragOffset == null) return
         val label = visibleLabel()?.takeUnless(String::isBlank) ?: return
         paint.textSize = labelSize
-        val availableTextWidth = (parent.width - edgeInset - 2 * (bubbleGap + labelPadding)).coerceAtLeast(0f)
+        val availableTextWidth = (parent.width - edgeInset - bubbleGap - 3 * labelPadding).coerceAtLeast(0f)
         val text =
             TextUtils
                 .ellipsize(label.replace('\n', ' ').replace('\r', ' '), paint, availableTextWidth, TextUtils.TruncateAt.END)
@@ -66,16 +74,15 @@ internal class AppListScrollbar(
         val bubbleHalfWidth = maxOf(bubbleRadius, paint.measureText(text) / 2 + labelPadding)
         val direction = if (parent.layoutDirection == View.LAYOUT_DIRECTION_RTL) 1 else -1
         val bubbleX = x + direction * (bubbleHalfWidth + bubbleGap)
-        paint.color = bubbleColor
-        canvas.drawRoundRect(
+        bubbleBounds.set(
             bubbleX - bubbleHalfWidth,
             y - bubbleRadius,
             bubbleX + bubbleHalfWidth,
             y + bubbleRadius,
-            bubbleRadius,
-            bubbleRadius,
-            paint,
         )
+        paint.color = bubbleColor
+        canvas.drawRoundRect(bubbleBounds, bubbleRadius, bubbleRadius, paint)
+        canvas.drawRoundRect(bubbleBounds, bubbleRadius, bubbleRadius, outlinePaint)
         paint.color = labelColor
         canvas.drawText(text, bubbleX, y - (paint.ascent() + paint.descent()) / 2, paint)
     }
