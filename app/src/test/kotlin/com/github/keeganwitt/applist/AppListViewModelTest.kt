@@ -852,13 +852,33 @@ class AppListViewModelTest {
                     initialDescending = false,
                 )
                 advanceUntilIdle()
+                val state = viewModel.uiState.value
+                val item = state.items.single()
+                assertEquals("Failed for field $field", expectedInfo, item.infoText)
                 assertEquals(
-                    "Failed for field $field",
-                    expectedInfo,
-                    viewModel.uiState.value.items[0]
-                        .infoText,
+                    "Unexpected scrollbar timestamp for $field",
+                    field.getValue(app).takeIf { field.isDate },
+                    item.scrollbarTimestamp,
                 )
             }
+        }
+
+    @Test
+    fun `scrollbar ignores zero dates and dates from failed fields`() =
+        runTest {
+            val unused = createTestApp("com.test.unused", "Unused").copy(lastUsed = 0L)
+            val failed =
+                createTestApp("com.test.failed", "Failed").copy(
+                    lastUsed = 1000000L,
+                    failedFields = setOf(AppInfoField.LAST_USED),
+                )
+            coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(unused, failed))
+            viewModel.init(AppInfoField.LAST_USED, false, false, false)
+            advanceUntilIdle()
+
+            val items = viewModel.uiState.value.items
+            assertEquals(listOf("Unknown", "⚠ Failed to load"), items.map { it.infoText })
+            assertEquals(listOf(null, null), items.map { it.scrollbarTimestamp })
         }
 
     @Test

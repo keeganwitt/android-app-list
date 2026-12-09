@@ -231,6 +231,12 @@ class AppListViewModel(
             } else {
                 field.getFormattedValue(app, unknownValue, null)
             }
+        val scrollbarTimestamp =
+            if (field.isDate && field !in app.failedFields) {
+                (rawValue as? Long)?.takeUnless { it == 0L }
+            } else {
+                null
+            }
         return AppItemUiModel(
             packageName = app.packageName,
             appName = app.name,
@@ -242,6 +248,7 @@ class AppListViewModel(
                 },
             isLoading = !app.isDetailed,
             isLaunchable = app.hasLaunchIntent,
+            scrollbarTimestamp = scrollbarTimestamp,
         )
     }
 
