@@ -2,6 +2,8 @@ package com.github.keeganwitt.applist
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.text.TextPaint
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
@@ -22,11 +24,13 @@ internal class AppListScrollbar(
     private val thumbColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOutline)
     private val bubbleColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorPrimaryContainer)
     private val labelColor = MaterialColors.getColor(recyclerView, MaterialR.attr.colorOnPrimaryContainer)
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val edgeInset = 24 * metrics.density
     private val thumbHalfWidth = 2 * metrics.density
     private val thumbHalfHeight = 24 * metrics.density
     private val bubbleRadius = 20 * metrics.density
+    private val bubbleGap = 8 * metrics.density
+    private val labelPadding = 8 * metrics.density
     private val labelSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 20f, metrics)
     private var dragOffset: Float? = null
 
@@ -52,15 +56,28 @@ internal class AppListScrollbar(
         )
 
         if (dragOffset == null) return
-        val label = visibleLabel() ?: return
-        val direction = if (parent.layoutDirection == View.LAYOUT_DIRECTION_RTL) 1 else -1
-        val bubbleX = x + direction * (bubbleRadius + 8 * metrics.density)
-        paint.color = bubbleColor
-        canvas.drawCircle(bubbleX, y, bubbleRadius, paint)
-        paint.color = labelColor
-        paint.textAlign = Paint.Align.CENTER
+        val label = visibleLabel()?.takeUnless(String::isBlank) ?: return
         paint.textSize = labelSize
-        canvas.drawText(label, bubbleX, y - (paint.ascent() + paint.descent()) / 2, paint)
+        val availableTextWidth = (parent.width - edgeInset - 2 * (bubbleGap + labelPadding)).coerceAtLeast(0f)
+        val text =
+            TextUtils
+                .ellipsize(label.replace('\n', ' ').replace('\r', ' '), paint, availableTextWidth, TextUtils.TruncateAt.END)
+                .toString()
+        val bubbleHalfWidth = maxOf(bubbleRadius, paint.measureText(text) / 2 + labelPadding)
+        val direction = if (parent.layoutDirection == View.LAYOUT_DIRECTION_RTL) 1 else -1
+        val bubbleX = x + direction * (bubbleHalfWidth + bubbleGap)
+        paint.color = bubbleColor
+        canvas.drawRoundRect(
+            bubbleX - bubbleHalfWidth,
+            y - bubbleRadius,
+            bubbleX + bubbleHalfWidth,
+            y + bubbleRadius,
+            bubbleRadius,
+            bubbleRadius,
+            paint,
+        )
+        paint.color = labelColor
+        canvas.drawText(text, bubbleX, y - (paint.ascent() + paint.descent()) / 2, paint)
     }
 
     override fun onInterceptTouchEvent(
@@ -129,11 +146,23 @@ internal class AppListScrollbar(
 internal fun AppItemUiModel.scrollbarLabel(
     field: AppInfoField,
     locale: Locale,
+    formatMonthYear: (Long) -> String,
 ): String? {
+    if (field.isDate) return scrollbarTimestamp?.let(formatMonthYear) ?: infoText
+    if (field.isSize) return infoText
+
     val text =
         when (field) {
             AppInfoField.APP_NAME -> appName
             AppInfoField.PACKAGE_NAME -> packageName
+
+            AppInfoField.VERSION,
+            AppInfoField.MIN_SDK,
+            AppInfoField.TARGET_SDK,
+            AppInfoField.GRANTED_PERMISSIONS,
+            AppInfoField.REQUESTED_PERMISSIONS,
+            -> return infoText
+
             else -> return null
         }.trimStart()
     if (text.isEmpty()) return "#"

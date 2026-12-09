@@ -8,7 +8,7 @@ enum class AppInfoField(
     val titleResId: Int,
     val requiresUsageStats: Boolean = false,
     val isSize: Boolean = false,
-    private val isDate: Boolean = false,
+    internal val isDate: Boolean = false,
     val isExportable: Boolean = true,
 ) {
     APP_NAME(R.string.appInfoField_appName, isExportable = false) {

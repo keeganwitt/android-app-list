@@ -30,6 +30,7 @@ class AppListScrollbarTest {
     private lateinit var scrollbar: AppListScrollbar
     private var itemCount = 20
     private var showLetter = true
+    private var labelOverride: String? = null
 
     @Before
     fun setup() {
@@ -62,11 +63,27 @@ class AppListScrollbarTest {
         recyclerView.adapter = adapter
         scrollbar =
             AppListScrollbar(recyclerView, adapter) {
-                if (showLetter) ('A' + layoutManager.findFirstVisibleItemPosition()).toString() else null
+                if (showLetter) labelOverride ?: ('A' + layoutManager.findFirstVisibleItemPosition()).toString() else null
             }
         recyclerView.addItemDecoration(scrollbar)
         recyclerView.addOnItemTouchListener(scrollbar)
         layoutList()
+    }
+
+    @Test
+    fun `value bubble displays a version on one line and skips a blank label`() {
+        val canvas = mockk<Canvas>(relaxed = true)
+        val thumbX = recyclerView.width - dp(24f)
+        assertTrue(touch(MotionEvent.ACTION_DOWN, thumbX, dp(24f)))
+
+        labelOverride = "1.19.0\nbeta"
+        scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
+        verify(exactly = 1) { canvas.drawText("1.19.0 beta", any(), any(), any()) }
+
+        labelOverride = " "
+        scrollbar.onDrawOver(canvas, recyclerView, RecyclerView.State())
+        verify(exactly = 1) { canvas.drawText(any<String>(), any(), any(), any()) }
+        touch(MotionEvent.ACTION_CANCEL, thumbX, dp(24f))
     }
 
     @Test

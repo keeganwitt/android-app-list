@@ -3,6 +3,7 @@ package com.github.keeganwitt.applist
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
+import android.icu.text.DateFormat
 import android.os.Bundle
 import android.provider.Settings
 import android.text.format.Formatter
@@ -36,6 +37,7 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.text.Collator
+import java.util.Date
 
 class MainActivity :
     AppCompatActivity(),
@@ -97,12 +99,14 @@ class MainActivity :
         recyclerView.layoutManager = layoutManager
         recyclerView.adapter = appAdapter
 
+        val locale = resources.configuration.locales[0]
+        val monthYear = DateFormat.getInstanceForSkeleton("yMMM", locale)
         val scrollbar =
             AppListScrollbar(recyclerView, appAdapter) {
                 val firstVisible = layoutManager.findFirstVisibleItemPosition()
                 val adapterPosition = recyclerView.findViewHolderForLayoutPosition(firstVisible)?.bindingAdapterPosition
                 val item = adapterPosition?.let(appAdapter.currentList::getOrNull)
-                item?.scrollbarLabel(latestState.selectedField, resources.configuration.locales[0])
+                item?.scrollbarLabel(latestState.selectedField, locale) { monthYear.format(Date(it)) }
             }
         recyclerView.addItemDecoration(scrollbar)
         recyclerView.addOnItemTouchListener(scrollbar)

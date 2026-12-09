@@ -13,20 +13,49 @@ class AppItemUiModelTest {
         val item = AppItemUiModel("com.test.app", " instagram", "")
         val locale = Locale.forLanguageTag("tr")
 
-        assertEquals("İ", item.scrollbarLabel(AppInfoField.APP_NAME, locale))
-        assertEquals("C", item.scrollbarLabel(AppInfoField.PACKAGE_NAME, locale))
-        assertNull(item.scrollbarLabel(AppInfoField.APK_SIZE, locale))
+        assertEquals("İ", item.scrollbarLabel(AppInfoField.APP_NAME, locale, ::formatMonthYear))
+        assertEquals("C", item.scrollbarLabel(AppInfoField.PACKAGE_NAME, locale, ::formatMonthYear))
+        assertNull(item.scrollbarLabel(AppInfoField.PACKAGE_MANAGER, locale, ::formatMonthYear))
     }
 
     @Test
     fun `scrollbar label supports numbers and supplementary letters and groups symbols`() {
         val item = AppItemUiModel("com.test.app", "", "")
 
-        assertEquals("#", item.scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
-        assertEquals("#", item.copy(appName = "★ Test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
-        assertEquals("7", item.copy(appName = "7-Zip").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
-        assertEquals("𐐀", item.copy(appName = "𐐨 test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT))
+        assertEquals("#", item.scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT, ::formatMonthYear))
+        assertEquals("#", item.copy(appName = "★ Test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT, ::formatMonthYear))
+        assertEquals("7", item.copy(appName = "7-Zip").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT, ::formatMonthYear))
+        assertEquals("𐐀", item.copy(appName = "𐐨 test").scrollbarLabel(AppInfoField.APP_NAME, Locale.ROOT, ::formatMonthYear))
     }
+
+    @Test
+    fun `scrollbar uses the formatted value for numeric fields and version names`() {
+        val fields =
+            mapOf(
+                AppInfoField.VERSION to "10.0-beta",
+                AppInfoField.APP_SIZE to "84 MB",
+                AppInfoField.MIN_SDK to "24",
+                AppInfoField.TARGET_SDK to "35",
+                AppInfoField.GRANTED_PERMISSIONS to "0",
+                AppInfoField.REQUESTED_PERMISSIONS to "12",
+            )
+        for ((field, value) in fields) {
+            val item = AppItemUiModel("com.test.app", "Test App", value)
+            assertEquals(value, item.scrollbarLabel(field, Locale.ROOT, ::formatMonthYear))
+        }
+    }
+
+    @Test
+    fun `scrollbar uses month and year for dates and preserves missing date messages`() {
+        val item = AppItemUiModel("com.test.app", "Test App", "Dec 8, 2026", scrollbarTimestamp = 42L)
+        for (field in listOf(AppInfoField.FIRST_INSTALLED, AppInfoField.LAST_UPDATED, AppInfoField.LAST_USED)) {
+            assertEquals("month for 42", item.scrollbarLabel(field, Locale.ROOT, ::formatMonthYear))
+        }
+        val unknown = item.copy(infoText = "Unknown", scrollbarTimestamp = null)
+        assertEquals("Unknown", unknown.scrollbarLabel(AppInfoField.LAST_USED, Locale.ROOT, ::formatMonthYear))
+    }
+
+    private fun formatMonthYear(timestamp: Long): String = "month for $timestamp"
 
     @Test
     fun `given AppItemUiModel, when created with all fields, then all fields are set correctly`() {
