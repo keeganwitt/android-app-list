@@ -1,14 +1,11 @@
 package com.github.keeganwitt.applist
 
 import android.content.Context
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
@@ -19,6 +16,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.keeganwitt.applist.databinding.ActivityExportBinding
 import com.github.keeganwitt.applist.services.DefaultAppStoreService
 import com.github.keeganwitt.applist.utils.applySafeDrawingInsets
+import com.github.keeganwitt.applist.utils.enableLegacyEdgeToEdge
+import com.github.keeganwitt.applist.utils.updateSystemBarAppearance
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.text.Collator
@@ -31,17 +30,13 @@ internal class ExportActivity : AppCompatActivity() {
     private var renderingState = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableLegacyEdgeToEdge()
         super.onCreate(savedInstanceState)
         binding = ActivityExportBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySafeDrawingInsets()
 
-        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
-        val isLightMode =
-            resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK !=
-                Configuration.UI_MODE_NIGHT_YES
-        windowInsetsController.isAppearanceLightStatusBars = isLightMode
+        updateSystemBarAppearance()
 
         setupViewModel()
         setupExporter()
