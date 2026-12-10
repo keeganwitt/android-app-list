@@ -2,7 +2,6 @@ package com.github.keeganwitt.applist
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.res.Configuration
 import android.icu.text.DateFormat
 import android.os.Bundle
 import android.provider.Settings
@@ -14,13 +13,11 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SearchView
 import androidx.core.net.toUri
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -32,7 +29,9 @@ import com.github.keeganwitt.applist.services.AndroidPackageService
 import com.github.keeganwitt.applist.services.DefaultAppStoreService
 import com.github.keeganwitt.applist.utils.PermissionUtils
 import com.github.keeganwitt.applist.utils.applySafeDrawingInsets
+import com.github.keeganwitt.applist.utils.enableLegacyEdgeToEdge
 import com.github.keeganwitt.applist.utils.nightMode
+import com.github.keeganwitt.applist.utils.updateSystemBarAppearance
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -58,7 +57,7 @@ class MainActivity :
     private var pendingField: AppInfoField? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableLegacyEdgeToEdge()
         super.onCreate(savedInstanceState)
         setupUI()
         setupSettings()
@@ -74,11 +73,7 @@ class MainActivity :
         setContentView(binding.root)
         binding.root.applySafeDrawingInsets()
 
-        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
-        val isLightMode =
-            resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK !=
-                Configuration.UI_MODE_NIGHT_YES
-        windowInsetsController.isAppearanceLightStatusBars = isLightMode
+        updateSystemBarAppearance()
     }
 
     private fun setupSettings() {
