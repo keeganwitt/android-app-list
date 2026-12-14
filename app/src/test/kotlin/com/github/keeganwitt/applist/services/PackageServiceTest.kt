@@ -53,7 +53,7 @@ class PackageServiceTest {
     }
 
     @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
+    @Config(sdk = [Build.VERSION_CODES.P])
     fun `given installed apps, when getInstalledApplications called on legacy API, then returns list of apps`() {
         val appInfo1 = ApplicationInfo().apply { packageName = "com.test.app1" }
         val appInfo2 = ApplicationInfo().apply { packageName = "com.test.app2" }
@@ -127,7 +127,7 @@ class PackageServiceTest {
     }
 
     @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
+    @Config(sdk = [Build.VERSION_CODES.P])
     fun `given application info, when getPackageInfo called on legacy API, then returns package info`() {
         val appInfo = ApplicationInfo().apply { packageName = "com.test.app" }
         val packageInfo = PackageInfo().apply { versionName = "1.0.0" }
@@ -180,25 +180,6 @@ class PackageServiceTest {
         service.getPackageInfo(appInfo)
 
         val flags = flagsSlot.captured.value
-        assertTrue(
-            "Expected GET_SIGNING_CERTIFICATES flag to be absent",
-            (flags and PackageManager.GET_SIGNING_CERTIFICATES.toLong()) == 0L,
-        )
-    }
-
-    @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
-    @Suppress("DEPRECATION")
-    fun `getPackageInfo on O does not include signing certificates flag`() {
-        val appInfo = ApplicationInfo().apply { packageName = "com.test.app" }
-        val packageInfo = PackageInfo()
-        val flagsSlot = slot<Int>()
-
-        every { packageManager.getPackageInfo(eq("com.test.app"), capture(flagsSlot)) } returns packageInfo
-
-        service.getPackageInfo(appInfo)
-
-        val flags = flagsSlot.captured.toLong()
         assertTrue(
             "Expected GET_SIGNING_CERTIFICATES flag to be absent",
             (flags and PackageManager.GET_SIGNING_CERTIFICATES.toLong()) == 0L,
@@ -340,7 +321,7 @@ class PackageServiceTest {
     }
 
     @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
+    @Config(sdk = [Build.VERSION_CODES.P])
     fun `given legacy SDK, when getPackageInfo called with invalid package, then throws NameNotFoundException`() {
         val appInfo = ApplicationInfo().apply { packageName = "com.invalid.app" }
         every { packageManager.getPackageInfo(eq("com.invalid.app"), any<Int>()) } throws PackageManager.NameNotFoundException()
@@ -405,7 +386,7 @@ class PackageServiceTest {
     }
 
     @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
+    @Config(sdk = [Build.VERSION_CODES.P])
     fun `given valid package, when getApplicationInfo called on legacy API, then returns application info`() {
         val appInfo = ApplicationInfo().apply { packageName = "com.test.app" }
         every { packageManager.getApplicationInfo(eq("com.test.app"), any<Int>()) } returns appInfo
@@ -427,7 +408,7 @@ class PackageServiceTest {
     }
 
     @Test
-    @Config(sdk = [Build.VERSION_CODES.O])
+    @Config(sdk = [Build.VERSION_CODES.P])
     fun `when getLaunchablePackages called on legacy API, then returns set of package names`() {
         val resolveInfo = ResolveInfo().apply { activityInfo = ActivityInfo().apply { packageName = "com.legacy.app" } }
         every { packageManager.queryIntentActivities(any<Intent>(), any<Int>()) } returns listOf(resolveInfo)

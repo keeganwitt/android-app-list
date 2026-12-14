@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         applicationId = "com.github.keeganwitt.applist"
-        minSdk = 24
+        minSdk = 28
         targetSdk = 37
         versionCode = 38
         versionName = "1.20.0"

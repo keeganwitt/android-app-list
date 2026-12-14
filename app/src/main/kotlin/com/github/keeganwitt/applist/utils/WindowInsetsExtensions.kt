@@ -18,25 +18,23 @@ internal fun Activity.enableLegacyEdgeToEdge() {
     if (sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM) return
 
     val systemBarTheme =
-        when {
-            sdk >= Build.VERSION_CODES.Q -> R.style.ThemeOverlay_AppList_LegacySystemBars
-            sdk >= Build.VERSION_CODES.O -> R.style.ThemeOverlay_AppList_LegacySystemBars_OpaqueNavigation
-            else -> R.style.ThemeOverlay_AppList_LegacySystemBars_DarkNavigation
+        if (sdk >= Build.VERSION_CODES.Q) {
+            R.style.ThemeOverlay_AppList_LegacySystemBars
+        } else {
+            R.style.ThemeOverlay_AppList_LegacySystemBars_OpaqueNavigation
         }
     theme.applyStyle(systemBarTheme, true)
     WindowCompat.setDecorFitsSystemWindows(window, false)
 
-    if (sdk >= Build.VERSION_CODES.P) {
-        window.attributes =
-            window.attributes.apply {
-                layoutInDisplayCutoutMode =
-                    if (sdk >= Build.VERSION_CODES.R) {
-                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-                    } else {
-                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-                    }
-            }
-    }
+    window.attributes =
+        window.attributes.apply {
+            layoutInDisplayCutoutMode =
+                if (sdk >= Build.VERSION_CODES.R) {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                } else {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+        }
 }
 
 internal fun Activity.updateSystemBarAppearance() {

@@ -33,10 +33,6 @@ class AndroidStorageService(
             Log.w(TAG, "Unable to get APK size for ${applicationInfo.packageName}", e)
         }
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return StorageUsage(apkBytes = apkBytes)
-        }
-
         var appBytes: Long? = null
         var cacheBytes: Long? = null
         var dataBytes: Long? = null

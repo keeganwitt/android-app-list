@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 import java.util.UUID
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [26])
+@Config(sdk = [28])
 class StorageServiceTest {
     @get:Rule
     val tempFolder = TemporaryFolder()
@@ -284,23 +284,6 @@ class StorageServiceTest {
         assertEquals(3000L, result.dataBytes)
         assertEquals(4000L, result.externalCacheBytes)
         assertEquals(1234L, result.apkBytes)
-    }
-
-    @Test
-    @Config(sdk = [25])
-    fun `given SDK below O, when getStorageUsage called, then returns only apk bytes if present`() {
-        val tempFile = tempFolder.newFile("test.apk")
-        tempFile.writeBytes(ByteArray(1234))
-        val appInfo =
-            ApplicationInfo().apply {
-                packageName = "com.test.app"
-                publicSourceDir = tempFile.absolutePath
-            }
-
-        val result = service.getStorageUsage(appInfo)
-
-        assertEquals(1234L, result.apkBytes)
-        assertNull(result.appBytes)
     }
 
     @Test

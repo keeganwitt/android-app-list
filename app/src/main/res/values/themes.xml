@@ -17,8 +17,4 @@
     <style name="ThemeOverlay.AppList.LegacySystemBars.OpaqueNavigation">
         <item name="android:navigationBarColor">?attr/colorSurface</item>
     </style>
-
-    <style name="ThemeOverlay.AppList.LegacySystemBars.DarkNavigation">
-        <item name="android:navigationBarColor">@android:color/black</item>
-    </style>
 </resources>
