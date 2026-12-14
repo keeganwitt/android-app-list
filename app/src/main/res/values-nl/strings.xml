@@ -31,7 +31,6 @@
     <string name="boolean_true">Waar</string>
     <string name="boolean_false">Onwaar</string>
     <string name="export">Exporteren</string>
-    <string name="export_as">Exporteren als</string>
     <string name="export_successful">Exporteren gelukt</string>
     <string name="export_failed">Exporteren mislukt: %1$s</string>
     <string name="settings">Instellingen</string>

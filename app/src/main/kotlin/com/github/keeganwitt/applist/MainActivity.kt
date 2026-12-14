@@ -138,6 +138,7 @@ class MainActivity :
 
     private fun setupSpinner() {
         fieldToLabelMap = AppInfoField.entries.associateWith { getString(it.titleResId) }
+        //noinspection CustomComponentDestructuringMigration
         labelToFieldMap = fieldToLabelMap.entries.associate { (k, v) -> v to k }
 
         val appInfoFieldStrings = fieldToLabelMap.values.toTypedArray()

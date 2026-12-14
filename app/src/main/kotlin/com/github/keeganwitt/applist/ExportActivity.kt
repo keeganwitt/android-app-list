@@ -143,14 +143,19 @@ internal class ExportActivity : AppCompatActivity() {
                             Toast.makeText(this@ExportActivity, R.string.export_successful, Toast.LENGTH_SHORT).show()
                             finish()
                         }
-                        ExportOutcome.FAILURE ->
+
+                        ExportOutcome.FAILURE -> {
                             Toast
                                 .makeText(
                                     this@ExportActivity,
                                     exportFailureMessage(this@ExportActivity, completion.errorMessage),
                                     Toast.LENGTH_SHORT,
                                 ).show()
-                        ExportOutcome.CANCELED -> Unit
+                        }
+
+                        ExportOutcome.CANCELED -> {
+                            Unit
+                        }
                     }
                 }
             }

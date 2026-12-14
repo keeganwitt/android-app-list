@@ -843,6 +843,7 @@ class AppListViewModelTest {
                     AppInfoField.VERSION to "1.2.3",
                 )
 
+            //noinspection DestructingShortFormNameMismatch
             for ((field, expectedInfo) in expectedMap) {
                 coEvery { repository.loadApps(field, any(), any(), any(), any()) } returns flowOf(listOf(app))
                 viewModel.init(
@@ -925,6 +926,7 @@ class AppListViewModelTest {
                     AppInfoField.VERSION to "Unknown",
                 )
 
+            //noinspection DestructingShortFormNameMismatch
             for ((field, expectedInfo) in expectedMap) {
                 coEvery { repository.loadApps(field, any(), any(), any(), any()) } returns flowOf(listOf(app))
                 viewModel.init(
@@ -1193,7 +1195,7 @@ class AppListViewModelTest {
         runTest {
             val cachedApp = createTestApp("com.cached.app", "Cached App", versionName = "1.2.3")
             val changes =
-                listOf<Pair<String, () -> Unit>>(
+                listOf(
                     "field" to { viewModel.updateSelectedField(AppInfoField.ENABLED) },
                     "sort" to { viewModel.setDescending(true) },
                     "system apps" to { viewModel.setSystemAppsOnly(true) },
@@ -1201,6 +1203,7 @@ class AppListViewModelTest {
                     "initial options" to { viewModel.init(AppInfoField.ARCHIVED, true, true, true) },
                 )
 
+            //noinspection DestructingShortFormNameMismatch
             for ((name, change) in changes) {
                 coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(cachedApp))
                 viewModel.init(AppInfoField.VERSION, false, false, false)

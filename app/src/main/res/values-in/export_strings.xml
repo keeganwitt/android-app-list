@@ -9,5 +9,5 @@
     <string name="export_filter_user">Pengguna</string><string name="export_filter_system">Sistem</string><string name="export_filter_hint">Filter dan pencarian tidak mengubah pilihan Anda.</string>
     <string name="export_no_results">Tidak ada aplikasi yang cocok dengan filter ini.</string><string name="export_retry">Coba lagi</string><string name="export_load_failed">Aplikasi tidak dapat dimuat.</string><string name="export_empty">Tidak ada aplikasi yang dipilih.</string>
     <plurals name="export_selected_count"><item quantity="other">%d aplikasi dipilih</item></plurals><plurals name="export_action_count"><item quantity="other">Ekspor %d aplikasi</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="other">Tinjau %d yang dipilih</item></plurals><plurals name="export_hidden_selected_count"><item quantity="other">%d aplikasi terpilih disembunyikan oleh filter</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="other">%d aplikasi terpilih disembunyikan oleh filter</item></plurals>
 </resources>

@@ -9,5 +9,5 @@
     <string name="export_filter_user">ユーザー</string><string name="export_filter_system">システム</string><string name="export_filter_hint">フィルターや検索によって選択内容は変わりません。</string>
     <string name="export_no_results">このフィルターに一致するアプリはありません。</string><string name="export_retry">再試行</string><string name="export_load_failed">アプリを読み込めませんでした。</string><string name="export_empty">アプリが選択されていません。</string>
     <plurals name="export_selected_count"><item quantity="other">%d 個のアプリを選択</item></plurals><plurals name="export_action_count"><item quantity="other">%d 個のアプリをエクスポート</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="other">選択した %d 個を確認</item></plurals><plurals name="export_hidden_selected_count"><item quantity="other">選択した %d 個のアプリがフィルターにより非表示</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="other">選択した %d 個のアプリがフィルターにより非表示</item></plurals>
 </resources>

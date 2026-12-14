@@ -31,7 +31,6 @@
     <string name="boolean_true">真</string>
     <string name="boolean_false">偽</string>
     <string name="export">エクスポート</string>
-    <string name="export_as">形式を指定してエクスポート</string>
     <string name="export_successful">エクスポートに成功しました</string>
     <string name="export_failed">エクスポートに失敗しました: %1$s</string>
     <string name="settings">設定</string>

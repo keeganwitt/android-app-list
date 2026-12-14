@@ -39,6 +39,7 @@ class AppItemUiModelTest {
                 AppInfoField.GRANTED_PERMISSIONS to "0",
                 AppInfoField.REQUESTED_PERMISSIONS to "12",
             )
+        //noinspection DestructingShortFormNameMismatch
         for ((field, value) in fields) {
             val item = AppItemUiModel("com.test.app", "Test App", value)
             assertEquals(value, item.scrollbarLabel(field, Locale.ROOT, ::formatMonthYear))

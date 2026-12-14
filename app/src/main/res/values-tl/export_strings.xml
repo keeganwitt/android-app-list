@@ -9,5 +9,5 @@
     <string name="export_filter_user">User</string><string name="export_filter_system">System</string><string name="export_filter_hint">Hindi binabago ng mga filter at paghahanap ang iyong mga pinili.</string>
     <string name="export_no_results">Walang app na tumutugma sa mga filter na ito.</string><string name="export_retry">Subukang muli</string><string name="export_load_failed">Hindi ma-load ang mga app.</string><string name="export_empty">Walang napiling app.</string>
     <plurals name="export_selected_count"><item quantity="one">%d app ang napili</item><item quantity="other">%d app ang napili</item></plurals><plurals name="export_action_count"><item quantity="one">I-export ang %d app</item><item quantity="other">I-export ang %d app</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">Suriin ang %d napili</item><item quantity="other">Suriin ang %d napili</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">%d napiling app ang itinago ng mga filter</item><item quantity="other">%d napiling app ang itinago ng mga filter</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">%d napiling app ang itinago ng mga filter</item><item quantity="other">%d napiling app ang itinago ng mga filter</item></plurals>
 </resources>

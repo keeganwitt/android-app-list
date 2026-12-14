@@ -31,7 +31,6 @@
     <string name="boolean_true">Vero</string>
     <string name="boolean_false">Falso</string>
     <string name="export">Esporta</string>
-    <string name="export_as">Esporta come</string>
     <string name="export_successful">Esportazione riuscita</string>
     <string name="export_failed">Esportazione non riuscita: %1$s</string>
     <string name="settings">Impostazioni</string>

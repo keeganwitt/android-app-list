@@ -9,5 +9,5 @@
     <string name="export_filter_user">用户</string><string name="export_filter_system">系统</string><string name="export_filter_hint">筛选和搜索不会更改您的选择。</string>
     <string name="export_no_results">没有应用符合这些筛选条件。</string><string name="export_retry">重试</string><string name="export_load_failed">无法加载应用。</string><string name="export_empty">未选择应用。</string>
     <plurals name="export_selected_count"><item quantity="other">已选择 %d 个应用</item></plurals><plurals name="export_action_count"><item quantity="other">导出 %d 个应用</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="other">查看 %d 个已选应用</item></plurals><plurals name="export_hidden_selected_count"><item quantity="other">%d 个已选应用被筛选条件隐藏</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="other">%d 个已选应用被筛选条件隐藏</item></plurals>
 </resources>

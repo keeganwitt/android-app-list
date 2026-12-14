@@ -27,6 +27,5 @@
     <string name="export_empty">Nejsou vybrány žádné aplikace.</string>
     <plurals name="export_selected_count"><item quantity="one">Vybrána %d aplikace</item><item quantity="few">Vybrány %d aplikace</item><item quantity="many">Vybráno %d aplikace</item><item quantity="other">Vybráno %d aplikací</item></plurals>
     <plurals name="export_action_count"><item quantity="one">Exportovat %d aplikaci</item><item quantity="few">Exportovat %d aplikace</item><item quantity="many">Exportovat %d aplikace</item><item quantity="other">Exportovat %d aplikací</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">Zkontrolovat %d vybranou</item><item quantity="few">Zkontrolovat %d vybrané</item><item quantity="many">Zkontrolovat %d vybrané</item><item quantity="other">Zkontrolovat %d vybraných</item></plurals>
     <plurals name="export_hidden_selected_count"><item quantity="one">%d vybraná aplikace skryta filtry</item><item quantity="few">%d vybrané aplikace skryty filtry</item><item quantity="many">%d vybrané aplikace skryty filtry</item><item quantity="other">%d vybraných aplikací skryto filtry</item></plurals>
 </resources>

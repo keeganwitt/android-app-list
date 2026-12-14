@@ -27,6 +27,5 @@
     <string name="export_empty">Geen apps geselecteerd.</string>
     <plurals name="export_selected_count"><item quantity="one">%d app geselecteerd</item><item quantity="other">%d apps geselecteerd</item></plurals>
     <plurals name="export_action_count"><item quantity="one">%d app exporteren</item><item quantity="other">%d apps exporteren</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">%d geselecteerde app controleren</item><item quantity="other">%d geselecteerde apps controleren</item></plurals>
     <plurals name="export_hidden_selected_count"><item quantity="one">%d geselecteerde app verborgen door filters</item><item quantity="other">%d geselecteerde apps verborgen door filters</item></plurals>
 </resources>

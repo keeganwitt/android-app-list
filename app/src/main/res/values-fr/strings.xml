@@ -31,7 +31,6 @@
     <string name="boolean_true">Vrai</string>
     <string name="boolean_false">Faux</string>
     <string name="export">Exporter</string>
-    <string name="export_as">Exporter au format</string>
     <string name="export_successful">Exportation réussie</string>
     <string name="export_failed">Échec de l\'exportation: %1$s</string>
     <string name="settings">Paramètres</string>

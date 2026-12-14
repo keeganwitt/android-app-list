@@ -31,7 +31,6 @@
     <string name="boolean_true">נכון</string>
     <string name="boolean_false">לא נכון</string>
     <string name="export">ייצוא</string>
-    <string name="export_as">ייצוא כ-</string>
     <string name="export_successful">הייצוא הצליח</string>
     <string name="export_failed">הייצוא נכשל: %1$s</string>
     <string name="settings">הגדרות</string>

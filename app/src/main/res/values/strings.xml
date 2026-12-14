@@ -35,7 +35,6 @@
     <string name="boolean_true">True</string>
     <string name="boolean_false">False</string>
     <string name="export">Export</string>
-    <string name="export_as">Export as</string>
     <string name="export_xml" translatable="false">XML</string>
     <string name="export_html" translatable="false">HTML</string>
     <string name="export_csv" translatable="false">CSV</string>

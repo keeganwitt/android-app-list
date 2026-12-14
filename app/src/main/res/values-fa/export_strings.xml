@@ -9,5 +9,5 @@
     <string name="export_filter_user">کاربر</string><string name="export_filter_system">سیستم</string><string name="export_filter_hint">فیلترها و جستجو انتخاب‌های شما را تغییر نمی‌دهند.</string>
     <string name="export_no_results">هیچ برنامه‌ای با این فیلترها مطابقت ندارد.</string><string name="export_retry">تلاش دوباره</string><string name="export_load_failed">برنامه‌ها بارگیری نشدند.</string><string name="export_empty">هیچ برنامه‌ای انتخاب نشده است.</string>
     <plurals name="export_selected_count"><item quantity="one">%d برنامه انتخاب شد</item><item quantity="other">%d برنامه انتخاب شد</item></plurals><plurals name="export_action_count"><item quantity="one">صادر کردن %d برنامه</item><item quantity="other">صادر کردن %d برنامه</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">بازبینی %d مورد انتخاب‌شده</item><item quantity="other">بازبینی %d مورد انتخاب‌شده</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">%d برنامه انتخاب‌شده با فیلترها پنهان است</item><item quantity="other">%d برنامه انتخاب‌شده با فیلترها پنهان است</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">%d برنامه انتخاب‌شده با فیلترها پنهان است</item><item quantity="other">%d برنامه انتخاب‌شده با فیلترها پنهان است</item></plurals>
 </resources>

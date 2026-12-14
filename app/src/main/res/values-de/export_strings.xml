@@ -27,6 +27,5 @@
     <string name="export_empty">Keine Apps ausgewählt.</string>
     <plurals name="export_selected_count"><item quantity="one">%d App ausgewählt</item><item quantity="other">%d Apps ausgewählt</item></plurals>
     <plurals name="export_action_count"><item quantity="one">%d App exportieren</item><item quantity="other">%d Apps exportieren</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">%d ausgewählte App überprüfen</item><item quantity="other">%d ausgewählte Apps überprüfen</item></plurals>
     <plurals name="export_hidden_selected_count"><item quantity="one">%d ausgewählte App durch Filter ausgeblendet</item><item quantity="other">%d ausgewählte Apps durch Filter ausgeblendet</item></plurals>
 </resources>

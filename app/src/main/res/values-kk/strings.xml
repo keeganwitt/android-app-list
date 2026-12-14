@@ -31,7 +31,6 @@
     <string name="boolean_true">Ақиқат</string>
     <string name="boolean_false">Жалған</string>
     <string name="export">Экспорттау</string>
-    <string name="export_as">Келесі форматта экспорттау</string>
     <string name="export_successful">Экспорт сәтті аяқталды</string>
     <string name="export_failed">Экспорт сәтсіз аяқталды: %1$s</string>
     <string name="settings">Параметрлер</string>

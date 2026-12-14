@@ -31,7 +31,6 @@
     <string name="boolean_true">真</string>
     <string name="boolean_false">假</string>
     <string name="export">导出</string>
-    <string name="export_as">导出为</string>
     <string name="export_successful">导出成功</string>
     <string name="export_failed">导出失败: %1$s</string>
     <string name="settings">设置</string>

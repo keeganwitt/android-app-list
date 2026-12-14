@@ -31,7 +31,6 @@
     <string name="boolean_true">Pravda</string>
     <string name="boolean_false">Nepravda</string>
     <string name="export">Exportovat</string>
-    <string name="export_as">Exportovat jako</string>
     <string name="export_successful">Export byl úspěšný</string>
     <string name="export_failed">Export selhal: %1$s</string>
     <string name="settings">Nastavení</string>

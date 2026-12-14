@@ -9,5 +9,5 @@
     <string name="export_filter_user">ব্যবহারকারী</string><string name="export_filter_system">সিস্টেম</string><string name="export_filter_hint">ফিল্টার ও অনুসন্ধান আপনার নির্বাচন পরিবর্তন করে না।</string>
     <string name="export_no_results">কোনো অ্যাপ এই ফিল্টারগুলোর সাথে মেলে না।</string><string name="export_retry">আবার চেষ্টা করুন</string><string name="export_load_failed">অ্যাপ লোড করা যায়নি।</string><string name="export_empty">কোনো অ্যাপ নির্বাচন করা হয়নি।</string>
     <plurals name="export_selected_count"><item quantity="one">%dটি অ্যাপ নির্বাচিত</item><item quantity="other">%dটি অ্যাপ নির্বাচিত</item></plurals><plurals name="export_action_count"><item quantity="one">%dটি অ্যাপ রপ্তানি করুন</item><item quantity="other">%dটি অ্যাপ রপ্তানি করুন</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">নির্বাচিত %dটি পর্যালোচনা করুন</item><item quantity="other">নির্বাচিত %dটি পর্যালোচনা করুন</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">%dটি নির্বাচিত অ্যাপ ফিল্টারে লুকানো</item><item quantity="other">%dটি নির্বাচিত অ্যাপ ফিল্টারে লুকানো</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">%dটি নির্বাচিত অ্যাপ ফিল্টারে লুকানো</item><item quantity="other">%dটি নির্বাচিত অ্যাপ ফিল্টারে লুকানো</item></plurals>
 </resources>

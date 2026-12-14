@@ -31,7 +31,6 @@
     <string name="boolean_true">是</string>
     <string name="boolean_false">否</string>
     <string name="export">匯出</string>
-    <string name="export_as">匯出為</string>
     <string name="export_successful">匯出成功</string>
     <string name="export_failed">匯出失敗: %1$s</string>
     <string name="settings">設定</string>

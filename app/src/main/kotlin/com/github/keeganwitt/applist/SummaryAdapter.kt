@@ -31,6 +31,7 @@ class SummaryAdapter(
         holder: SummaryViewHolder,
         position: Int,
     ) {
+        //noinspection DestructingShortFormNameMismatch
         val (label, count) = buckets[position]
         holder.label.text = label
         holder.count.text = count.toString()

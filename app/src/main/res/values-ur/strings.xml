@@ -31,7 +31,6 @@
     <string name="boolean_true">درست</string>
     <string name="boolean_false">غلط</string>
     <string name="export">برآمد</string>
-    <string name="export_as">بطور برآمد کریں</string>
     <string name="export_successful">برآمد کامیابی سے مکمل ہوا</string>
     <string name="export_failed">برآمد ناکام: %1$s</string>
     <string name="settings">ترتیبات</string>

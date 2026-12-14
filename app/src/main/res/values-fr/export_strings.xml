@@ -27,6 +27,5 @@
     <string name="export_empty">Aucune application sélectionnée.</string>
     <plurals name="export_selected_count"><item quantity="one">%d application sélectionnée</item><item quantity="many">%d applications sélectionnées</item><item quantity="other">%d applications sélectionnées</item></plurals>
     <plurals name="export_action_count"><item quantity="one">Exporter %d application</item><item quantity="many">Exporter %d applications</item><item quantity="other">Exporter %d applications</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">Vérifier %d sélectionnée</item><item quantity="many">Vérifier %d sélectionnées</item><item quantity="other">Vérifier %d sélectionnées</item></plurals>
     <plurals name="export_hidden_selected_count"><item quantity="one">%d application sélectionnée masquée par les filtres</item><item quantity="many">%d applications sélectionnées masquées par les filtres</item><item quantity="other">%d applications sélectionnées masquées par les filtres</item></plurals>
 </resources>

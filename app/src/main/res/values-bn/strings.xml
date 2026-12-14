@@ -31,7 +31,6 @@
     <string name="boolean_true">সত্য</string>
     <string name="boolean_false">মিথ্যা</string>
     <string name="export">রপ্তানি</string>
-    <string name="export_as">হিসেবে রপ্তানি</string>
     <string name="export_successful">রপ্তানি সফল হয়েছে</string>
     <string name="export_failed">রপ্তানি ব্যর্থ হয়েছে: %1$s</string>
     <string name="settings">সেটিংস</string>

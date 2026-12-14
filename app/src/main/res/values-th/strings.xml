@@ -31,7 +31,6 @@
     <string name="boolean_true">จริง</string>
     <string name="boolean_false">เท็จ</string>
     <string name="export">ส่งออก</string>
-    <string name="export_as">ส่งออกเป็น</string>
     <string name="export_successful">ส่งออกสำเร็จ</string>
     <string name="export_failed">การส่งออกล้มเหลว: %1$s</string>
     <string name="settings">การตั้งค่า</string>
