@@ -17,13 +17,7 @@ internal fun Activity.enableLegacyEdgeToEdge() {
     val sdk = Build.VERSION.SDK_INT
     if (sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM) return
 
-    val systemBarTheme =
-        if (sdk >= Build.VERSION_CODES.Q) {
-            R.style.ThemeOverlay_AppList_LegacySystemBars
-        } else {
-            R.style.ThemeOverlay_AppList_LegacySystemBars_OpaqueNavigation
-        }
-    theme.applyStyle(systemBarTheme, true)
+    theme.applyStyle(R.style.ThemeOverlay_AppList_LegacySystemBars, true)
     WindowCompat.setDecorFitsSystemWindows(window, false)
 
     window.attributes =
