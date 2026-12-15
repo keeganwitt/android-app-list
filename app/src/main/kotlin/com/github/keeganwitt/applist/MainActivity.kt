@@ -314,7 +314,7 @@ class MainActivity :
         val intent =
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                 addCategory(Intent.CATEGORY_DEFAULT)
-                data = ("package:" + packageName).toUri()
+                data = ("package:$packageName").toUri()
             }
         startActivity(intent)
     }

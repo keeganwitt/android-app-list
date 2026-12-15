@@ -71,7 +71,7 @@ class AppRepositoryTest {
         coEvery { appDao.deleteApps(any()) } answers {
             @Suppress("UNCHECKED_CAST")
             val names = it.invocation.args[0] as List<String>
-            dbFlow.value = dbFlow.value.filter { it.packageName !in names }
+            dbFlow.value = dbFlow.value.filter { it -> it.packageName !in names }
         }
         coEvery { appDao.updateStoreAvailability(any(), any(), any()) } answers {
             val packageName = firstArg<String>()
@@ -110,7 +110,14 @@ class AppRepositoryTest {
             every { storageService.getStorageUsage(any<ApplicationInfo>()) } returns StorageUsage()
             coEvery { appStoreService.existsInAppStore(any<String>(), any<String>()) } returns true
 
-            val flow = repository.loadApps(AppInfoField.VERSION, false, false, false, false)
+            val flow =
+                repository.loadApps(
+                    AppInfoField.VERSION,
+                    systemAppsOnly = false,
+                    showArchivedApps = false,
+                    descending = false,
+                    reload = false,
+                )
             val result = flow.first { it.isNotEmpty() }
 
             assertEquals(1, result.size)
@@ -161,7 +168,14 @@ class AppRepositoryTest {
 
             val collection =
                 launch {
-                    repository.loadApps(AppInfoField.VERSION, false, false, false, false).collect {}
+                    repository
+                        .loadApps(
+                            AppInfoField.VERSION,
+                            systemAppsOnly = false,
+                            showArchivedApps = false,
+                            descending = false,
+                            reload = false,
+                        ).collect {}
                 }
             runCurrent()
 
@@ -192,7 +206,14 @@ class AppRepositoryTest {
 
             val collection =
                 launch {
-                    repository.loadApps(AppInfoField.VERSION, false, false, false, false).collect {}
+                    repository
+                        .loadApps(
+                            AppInfoField.VERSION,
+                            systemAppsOnly = false,
+                            showArchivedApps = false,
+                            descending = false,
+                            reload = false,
+                        ).collect {}
                 }
             runCurrent()
 
@@ -216,7 +237,14 @@ class AppRepositoryTest {
 
             val collection =
                 launch {
-                    repository.loadApps(AppInfoField.VERSION, false, false, false, true).collect {}
+                    repository
+                        .loadApps(
+                            AppInfoField.VERSION,
+                            systemAppsOnly = false,
+                            showArchivedApps = false,
+                            descending = false,
+                            reload = true,
+                        ).collect {}
                 }
             runCurrent()
 
@@ -928,7 +956,14 @@ class AppRepositoryTest {
 
             val collection =
                 launch {
-                    repository.loadApps(AppInfoField.VERSION, false, false, false, false).collect {}
+                    repository
+                        .loadApps(
+                            AppInfoField.VERSION,
+                            systemAppsOnly = false,
+                            showArchivedApps = false,
+                            descending = false,
+                            reload = false,
+                        ).collect {}
                 }
             runCurrent()
 
@@ -1093,7 +1128,14 @@ class AppRepositoryTest {
             val cachedApp = createAppEntity("com.cached.app")
             dbFlow.value = listOf(cachedApp)
 
-            val flow = repository.loadApps(AppInfoField.VERSION, false, false, false, false)
+            val flow =
+                repository.loadApps(
+                    AppInfoField.VERSION,
+                    systemAppsOnly = false,
+                    showArchivedApps = false,
+                    descending = false,
+                    reload = false,
+                )
             val result = flow.first()
 
             assertEquals(1, result.size)

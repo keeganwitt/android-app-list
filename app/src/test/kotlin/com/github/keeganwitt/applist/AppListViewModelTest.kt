@@ -366,7 +366,12 @@ class AppListViewModelTest {
             val app = createTestApp("com.test.app", "Test App").copy(installerName = "Google Play", storeUrl = storeUrl)
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-            viewModel.init(AppInfoField.PACKAGE_MANAGER, false, false, false)
+            viewModel.init(
+                AppInfoField.PACKAGE_MANAGER,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val item = viewModel.uiState.value.items[0]
@@ -380,7 +385,12 @@ class AppListViewModelTest {
             val app = createTestApp("com.test.app", "Test App").copy(installerName = "Google Play", storeUrl = null)
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-            viewModel.init(AppInfoField.PACKAGE_MANAGER, false, false, false)
+            viewModel.init(
+                AppInfoField.PACKAGE_MANAGER,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val item = viewModel.uiState.value.items[0]
@@ -394,7 +404,12 @@ class AppListViewModelTest {
             val app = createTestApp("com.test.app", "Test App").copy(storeUrl = "")
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-            viewModel.init(AppInfoField.PACKAGE_MANAGER, false, false, false)
+            viewModel.init(
+                AppInfoField.PACKAGE_MANAGER,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val item = viewModel.uiState.value.items[0]
@@ -410,7 +425,12 @@ class AppListViewModelTest {
                 val app = createTestApp("com.test.app", "Test App").copy(installerName = installerName, storeUrl = storeUrl)
                 coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-                viewModel.init(AppInfoField.PACKAGE_MANAGER, false, false, false)
+                viewModel.init(
+                    AppInfoField.PACKAGE_MANAGER,
+                    initialSystemAppsOnly = false,
+                    initialShowArchived = false,
+                    initialDescending = false,
+                )
                 advanceUntilIdle()
 
                 val item = viewModel.uiState.value.items[0]
@@ -427,7 +447,12 @@ class AppListViewModelTest {
                     .copy(storeUrl = storeUrl, failedFields = setOf(AppInfoField.PACKAGE_MANAGER))
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-            viewModel.init(AppInfoField.PACKAGE_MANAGER, false, false, false)
+            viewModel.init(
+                AppInfoField.PACKAGE_MANAGER,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val item = viewModel.uiState.value.items[0]
@@ -442,7 +467,12 @@ class AppListViewModelTest {
             val app = createTestApp("com.test.app", "Test App").copy(storeUrl = storeUrl)
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
 
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val item = viewModel.uiState.value.items[0]
@@ -874,7 +904,12 @@ class AppListViewModelTest {
                     failedFields = setOf(AppInfoField.LAST_USED),
                 )
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(unused, failed))
-            viewModel.init(AppInfoField.LAST_USED, false, false, false)
+            viewModel.init(
+                AppInfoField.LAST_USED,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             val items = viewModel.uiState.value.items
@@ -1200,13 +1235,25 @@ class AppListViewModelTest {
                     "sort" to { viewModel.setDescending(true) },
                     "system apps" to { viewModel.setSystemAppsOnly(true) },
                     "archived apps" to { viewModel.setShowArchived(true) },
-                    "initial options" to { viewModel.init(AppInfoField.ARCHIVED, true, true, true) },
+                    "initial options" to {
+                        viewModel.init(
+                            AppInfoField.ARCHIVED,
+                            initialSystemAppsOnly = true,
+                            initialShowArchived = true,
+                            initialDescending = true,
+                        )
+                    },
                 )
 
             //noinspection DestructingShortFormNameMismatch
             for ((name, change) in changes) {
                 coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(cachedApp))
-                viewModel.init(AppInfoField.VERSION, false, false, false)
+                viewModel.init(
+                    AppInfoField.VERSION,
+                    initialSystemAppsOnly = false,
+                    initialShowArchived = false,
+                    initialDescending = false,
+                )
                 advanceUntilIdle()
                 assertEquals(
                     listOf("1.2.3"),
@@ -1253,7 +1300,12 @@ class AppListViewModelTest {
         runTest {
             val app = createTestApp("com.cached.app", "Cached App", versionName = "1.2.3")
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flow { awaitCancellation() }
@@ -1282,7 +1334,12 @@ class AppListViewModelTest {
         runTest {
             val app = createTestApp("com.cached.app", "Cached App", versionName = "1.2.3")
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flow { awaitCancellation() }
@@ -1313,7 +1370,12 @@ class AppListViewModelTest {
         runTest {
             val cachedApp = createTestApp("com.cached.app", "Cached App")
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(cachedApp))
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
             val cachedItems = viewModel.uiState.value.items
 
@@ -1333,7 +1395,12 @@ class AppListViewModelTest {
             val cachedApp = createTestApp("com.cached.app", "Cached App", versionName = "1.2.3")
             val replacementApp = createTestApp("com.replacement.app", "Replacement App")
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(cachedApp))
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             advanceUntilIdle()
 
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns
@@ -1380,7 +1447,12 @@ class AppListViewModelTest {
             viewModel = AppListViewModel(repository, provider, summaryCalculator, { it.toString() }, "Unknown", "Failed")
             val app = createTestApp("com.cached.app", "Cached App", isDetailed = true)
             coEvery { repository.loadApps(any(), any(), any(), any(), any()) } returns flowOf(listOf(app))
-            viewModel.init(AppInfoField.VERSION, false, false, false)
+            viewModel.init(
+                AppInfoField.VERSION,
+                initialSystemAppsOnly = false,
+                initialShowArchived = false,
+                initialDescending = false,
+            )
             runCurrent()
             assertEquals(1, viewModel.uiState.value.items.size)
 

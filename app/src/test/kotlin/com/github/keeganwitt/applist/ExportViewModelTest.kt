@@ -508,7 +508,16 @@ class ExportViewModelTest {
 
     @Test
     fun `canExport rejects every unavailable state`() {
-        val selected = listOf(ExportAppItemUiModel("app", "App", true, false, true))
+        val selected =
+            listOf(
+                ExportAppItemUiModel(
+                    "app",
+                    "App",
+                    isUserInstalled = true,
+                    isArchived = false,
+                    isSelected = true,
+                ),
+            )
 
         assertFalse(ExportUiState(selectedApps = selected).canExport)
         assertFalse(ExportUiState(selectedApps = selected, isLoading = false, loadFailed = true).canExport)

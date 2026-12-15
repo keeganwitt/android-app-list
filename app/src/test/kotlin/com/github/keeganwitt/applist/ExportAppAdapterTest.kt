@@ -71,8 +71,20 @@ class ExportAppAdapterTest {
         val holder = createViewHolder()
         adapter.submitList(
             listOf(
-                ExportAppItemUiModel("system.archived", "Archived", false, true, true),
-                ExportAppItemUiModel("user.active", "Active", true, false, false),
+                ExportAppItemUiModel(
+                    "system.archived",
+                    "Archived",
+                    isUserInstalled = false,
+                    isArchived = true,
+                    isSelected = true,
+                ),
+                ExportAppItemUiModel(
+                    "user.active",
+                    "Active",
+                    isUserInstalled = true,
+                    isArchived = false,
+                    isSelected = false,
+                ),
             ),
         )
         adapter.onBindViewHolder(holder, 0)
@@ -102,7 +114,13 @@ class ExportAppAdapterTest {
         val holder = createViewHolder()
         adapter.submitList(
             listOf(
-                ExportAppItemUiModel("com.example.app", "Example", true, false, false),
+                ExportAppItemUiModel(
+                    "com.example.app",
+                    "Example",
+                    isUserInstalled = true,
+                    isArchived = false,
+                    isSelected = false,
+                ),
             ),
         )
         adapter.onBindViewHolder(holder, 0)
@@ -118,7 +136,13 @@ class ExportAppAdapterTest {
         val holder = createViewHolder()
         adapter.submitList(
             listOf(
-                ExportAppItemUiModel("com.example.app", "Example", false, true, true),
+                ExportAppItemUiModel(
+                    "com.example.app",
+                    "Example",
+                    isUserInstalled = false,
+                    isArchived = true,
+                    isSelected = true,
+                ),
             ),
         )
         adapter.onBindViewHolder(holder, 0)

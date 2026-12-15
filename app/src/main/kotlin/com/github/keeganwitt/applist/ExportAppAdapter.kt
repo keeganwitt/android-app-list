@@ -60,13 +60,13 @@ internal class ExportAppAdapter(
         binding.appSelectionCheckbox.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         binding.appSelectionCheckbox.isFocusable = false
         val accessibilityDescription =
-            listOf(
+            listOfNotNull(
                 item.appName,
                 item.packageName,
                 type,
                 if (item.isArchived) context.getString(R.string.archived) else null,
                 selectionDescription,
-            ).filterNotNull().joinToString(", ")
+            ).joinToString(", ")
         binding.root.contentDescription = accessibilityDescription
         binding.root.isActivated = item.isSelected
         ViewCompat.setAccessibilityDelegate(

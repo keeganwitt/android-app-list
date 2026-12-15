@@ -153,9 +153,7 @@ internal class ExportActivity : AppCompatActivity() {
                                 ).show()
                         }
 
-                        ExportOutcome.CANCELED -> {
-                            Unit
-                        }
+                        ExportOutcome.CANCELED -> {}
                     }
                 }
             }

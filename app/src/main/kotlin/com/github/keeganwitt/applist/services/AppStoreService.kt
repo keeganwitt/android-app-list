@@ -98,10 +98,8 @@ open class DefaultAppStoreService(
             }
 
         val result =
-            try {
+            response.use { response ->
                 response.isSuccessful
-            } finally {
-                response.close()
             }
 
         cache[cacheKey] = result
