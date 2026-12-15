@@ -31,7 +31,6 @@
     <string name="boolean_true">درست</string>
     <string name="boolean_false">نادرست</string>
     <string name="export">خروجی</string>
-    <string name="export_as">خروجی به‌صورت</string>
     <string name="export_successful">خروجی با موفقیت انجام شد</string>
     <string name="export_failed">خروجی ناموفق بود: %1$s</string>
     <string name="settings">تنظیمات</string>

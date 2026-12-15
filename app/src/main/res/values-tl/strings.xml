@@ -31,7 +31,6 @@
     <string name="boolean_true">Totoo</string>
     <string name="boolean_false">Mali</string>
     <string name="export">I-export</string>
-    <string name="export_as">I-export bilang</string>
     <string name="export_successful">Matagumpay ang pag-export</string>
     <string name="export_failed">Nabigo ang pag-export: %1$s</string>
     <string name="settings">Mga Setting</string>

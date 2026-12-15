@@ -31,7 +31,6 @@
     <string name="boolean_true">참</string>
     <string name="boolean_false">거짓</string>
     <string name="export">내보내기</string>
-    <string name="export_as">형식으로 내보내기</string>
     <string name="export_successful">내보내기 성공</string>
     <string name="export_failed">내보내기 실패: %1$s</string>
     <string name="settings">설정</string>

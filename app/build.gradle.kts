@@ -2,7 +2,7 @@ import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 
 plugins {
     id("com.android.application")
-    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
     id("jacoco")
@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         applicationId = "com.github.keeganwitt.applist"
-        minSdk = 24
+        minSdk = 28
         targetSdk = 37
         versionCode = 38
         versionName = "1.20.0"

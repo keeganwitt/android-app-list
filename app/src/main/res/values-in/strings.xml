@@ -31,7 +31,6 @@
     <string name="boolean_true">Benar</string>
     <string name="boolean_false">Salah</string>
     <string name="export">Ekspor</string>
-    <string name="export_as">Ekspor sebagai</string>
     <string name="export_successful">Ekspor berhasil</string>
     <string name="export_failed">Ekspor gagal: %1$s</string>
     <string name="settings">Pengaturan</string>

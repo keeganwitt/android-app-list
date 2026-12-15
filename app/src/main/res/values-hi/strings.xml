@@ -31,7 +31,6 @@
     <string name="boolean_true">सत्य</string>
     <string name="boolean_false">असत्य</string>
     <string name="export">निर्यात</string>
-    <string name="export_as">प्रारूप में निर्यात करें</string>
     <string name="export_successful">निर्यात सफल</string>
     <string name="export_failed">निर्यात विफल: %1$s</string>
     <string name="settings">सेटिंग्स</string>

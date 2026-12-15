@@ -24,15 +24,6 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 class WindowInsetsExtensionsTest {
     @Test
-    @Config(sdk = [25])
-    fun `legacy navigation bar is dark before dark navigation icons are supported`() {
-        val activity = createActivity()
-        activity.enableLegacyEdgeToEdge()
-
-        assertEquals(Color.BLACK, navigationBarColor(activity))
-    }
-
-    @Test
     @Config(sdk = [28])
     fun `legacy navigation bar uses the theme surface and allows short-edge cutouts`() {
         val activity = createActivity()

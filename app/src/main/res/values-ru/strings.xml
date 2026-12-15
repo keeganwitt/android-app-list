@@ -31,7 +31,6 @@
     <string name="boolean_true">Истина</string>
     <string name="boolean_false">Ложь</string>
     <string name="export">Экспорт</string>
-    <string name="export_as">Экспортировать как</string>
     <string name="export_successful">Экспорт выполнен успешно</string>
     <string name="export_failed">Экспорт не удался: %1$s</string>
     <string name="settings">Настройки</string>

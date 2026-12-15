@@ -9,5 +9,5 @@
     <string name="export_filter_user">Người dùng</string><string name="export_filter_system">Hệ thống</string><string name="export_filter_hint">Bộ lọc và tìm kiếm không thay đổi lựa chọn của bạn.</string>
     <string name="export_no_results">Không có ứng dụng nào khớp với các bộ lọc này.</string><string name="export_retry">Thử lại</string><string name="export_load_failed">Không thể tải ứng dụng.</string><string name="export_empty">Chưa chọn ứng dụng nào.</string>
     <plurals name="export_selected_count"><item quantity="other">Đã chọn %d ứng dụng</item></plurals><plurals name="export_action_count"><item quantity="other">Xuất %d ứng dụng</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="other">Xem lại %d mục đã chọn</item></plurals><plurals name="export_hidden_selected_count"><item quantity="other">%d ứng dụng đã chọn bị bộ lọc ẩn</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="other">%d ứng dụng đã chọn bị bộ lọc ẩn</item></plurals>
 </resources>

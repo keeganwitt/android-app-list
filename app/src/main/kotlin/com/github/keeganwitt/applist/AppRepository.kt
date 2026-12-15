@@ -246,6 +246,7 @@ class AndroidAppRepository(
                             }
                         }.awaitAll()
                 }
+            //noinspection DestructingShortFormNameMismatch
             results.forEach { (storeCheck, existsInStore) ->
                 if (existsInStore != null) {
                     appDao.updateStoreAvailability(
@@ -289,7 +290,7 @@ class AndroidAppRepository(
         )
     }
 
-    private suspend fun mapToAppDetailed(
+    private fun mapToAppDetailed(
         ai: ApplicationInfo,
         basicApp: App,
         lastUsedEpochs: Map<String, Long>?,

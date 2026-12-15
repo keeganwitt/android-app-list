@@ -31,7 +31,6 @@
     <string name="boolean_true">Gwir</string>
     <string name="boolean_false">Gaw</string>
     <string name="export">Eksportya</string>
-    <string name="export_as">Eksportya avel</string>
     <string name="export_successful">Eksportya sewen</string>
     <string name="export_failed">Eksportya falllys: %1$s</string>
     <string name="settings">Settyansow</string>

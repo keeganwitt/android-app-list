@@ -31,7 +31,6 @@
     <string name="boolean_true">Doğru</string>
     <string name="boolean_false">Yanlış</string>
     <string name="export">Dışa Aktar</string>
-    <string name="export_as">Olarak dışa aktar</string>
     <string name="export_successful">Dışa aktarma başarılı</string>
     <string name="export_failed">Dışa aktarma başarısız: %1$s</string>
     <string name="settings">Ayarlar</string>

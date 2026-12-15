@@ -38,6 +38,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -253,7 +254,7 @@ class AppRepositoryTest {
     fun `given cached apps, when refreshCache called with uninstall, then it deletes from DB`() =
         runTest {
             val cachedApp = createAppEntity("com.uninstalled.app")
-            dbFlow.value = listOf<com.github.keeganwitt.applist.db.AppCacheEntity>(cachedApp)
+            dbFlow.value = listOf(cachedApp)
 
             every { packageService.getInstalledApplications(any<Long>()) } returns emptyList()
             every { packageService.getLaunchablePackages() } returns emptySet()
@@ -269,7 +270,7 @@ class AppRepositoryTest {
         runTest {
             val staleTime = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(2)
             val cachedApp = createAppEntity("com.test.app").copy(lastCachedAt = staleTime)
-            dbFlow.value = listOf<com.github.keeganwitt.applist.db.AppCacheEntity>(cachedApp)
+            dbFlow.value = listOf(cachedApp)
 
             val appInfo = createApplicationInfo("com.test.app")
             val packageInfo = createPackageInfo("1.0.0")
@@ -1141,7 +1142,7 @@ class AppRepositoryTest {
             val appInfo = createApplicationInfo("com.app1")
             every { packageService.getInstalledApplications(any()) } returns listOf(appInfo)
             coEvery { appDao.getAllApps() } coAnswers {
-                kotlinx.coroutines.delay(1000)
+                kotlinx.coroutines.delay(1000.milliseconds)
                 emptyList()
             }
 

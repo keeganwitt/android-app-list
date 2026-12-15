@@ -1,6 +1,5 @@
 package com.github.keeganwitt.applist
 
-import android.content.Context
 import android.graphics.Canvas
 import android.graphics.RectF
 import android.view.ContextThemeWrapper
@@ -37,7 +36,7 @@ class AppListScrollbarTest {
     fun setup() {
         val context =
             ContextThemeWrapper(
-                ApplicationProvider.getApplicationContext<Context>(),
+                ApplicationProvider.getApplicationContext(),
                 MaterialR.style.Theme_Material3_DayNight,
             )
         recyclerView = RecyclerView(context)

@@ -31,7 +31,6 @@
     <string name="boolean_true">صحيح</string>
     <string name="boolean_false">خطأ</string>
     <string name="export">تصدير</string>
-    <string name="export_as">تصدير بصيغة</string>
     <string name="export_successful">تم التصدير بنجاح</string>
     <string name="export_failed">فشل التصدير: %1$s</string>
     <string name="settings">الإعدادات</string>

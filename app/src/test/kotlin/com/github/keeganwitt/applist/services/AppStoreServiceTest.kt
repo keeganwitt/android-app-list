@@ -250,6 +250,7 @@ class AppStoreServiceTest {
                 AppStoreService.OBTAINIUM to "Obtainium",
             )
 
+        //noinspection CustomComponentDestructuringMigration
         installers.forEach { (pkg, name) ->
             assertEquals(name, service.installerDisplayName(pkg))
         }

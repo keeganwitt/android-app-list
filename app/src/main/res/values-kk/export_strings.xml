@@ -9,5 +9,5 @@
     <string name="export_filter_user">Пайдаланушы</string><string name="export_filter_system">Жүйе</string><string name="export_filter_hint">Сүзгілер мен іздеу таңдауларыңызды өзгертпейді.</string>
     <string name="export_no_results">Бұл сүзгілерге сәйкес қолданбалар жоқ.</string><string name="export_retry">Қайталау</string><string name="export_load_failed">Қолданбаларды жүктеу мүмкін болмады.</string><string name="export_empty">Қолданбалар таңдалмаған.</string>
     <plurals name="export_selected_count"><item quantity="one">%d қолданба таңдалды</item><item quantity="other">%d қолданба таңдалды</item></plurals><plurals name="export_action_count"><item quantity="one">%d қолданбаны экспорттау</item><item quantity="other">%d қолданбаны экспорттау</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">Таңдалған %d қолданбаны қарап шығу</item><item quantity="other">Таңдалған %d қолданбаны қарап шығу</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">Таңдалған %d қолданба сүзгілермен жасырылған</item><item quantity="other">Таңдалған %d қолданба сүзгілермен жасырылған</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">Таңдалған %d қолданба сүзгілермен жасырылған</item><item quantity="other">Таңдалған %d қолданба сүзгілермен жасырылған</item></plurals>
 </resources>

@@ -9,5 +9,5 @@
     <string name="export_filter_user">Kullanıcı</string><string name="export_filter_system">Sistem</string><string name="export_filter_hint">Filtreler ve arama seçimlerinizi değiştirmez.</string>
     <string name="export_no_results">Bu filtrelerle eşleşen uygulama yok.</string><string name="export_retry">Yeniden dene</string><string name="export_load_failed">Uygulamalar yüklenemedi.</string><string name="export_empty">Uygulama seçilmedi.</string>
     <plurals name="export_selected_count"><item quantity="one">%d uygulama seçildi</item><item quantity="other">%d uygulama seçildi</item></plurals><plurals name="export_action_count"><item quantity="one">%d uygulamayı dışa aktar</item><item quantity="other">%d uygulamayı dışa aktar</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">Seçilen %d öğeyi incele</item><item quantity="other">Seçilen %d öğeyi incele</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">Seçilen %d uygulama filtreler tarafından gizlendi</item><item quantity="other">Seçilen %d uygulama filtreler tarafından gizlendi</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">Seçilen %d uygulama filtreler tarafından gizlendi</item><item quantity="other">Seçilen %d uygulama filtreler tarafından gizlendi</item></plurals>
 </resources>

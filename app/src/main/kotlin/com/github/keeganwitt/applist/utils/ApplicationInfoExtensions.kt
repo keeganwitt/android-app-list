@@ -11,10 +11,7 @@ import com.github.keeganwitt.applist.services.AppStoreService
  */
 val ApplicationInfo.isArchivedApp: Boolean
     get() {
-        if (Build.VERSION.SDK_INT >= 35 && isArchived) {
-            return true
-        }
-        return metaData?.getBoolean(AppStoreService.GOOGLE_PLAY_ARCHIVE_KEY) == true
+        return Build.VERSION.SDK_INT >= 35 && isArchived || metaData?.getBoolean(AppStoreService.GOOGLE_PLAY_ARCHIVE_KEY) == true
     }
 
 /**

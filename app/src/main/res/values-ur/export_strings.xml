@@ -9,5 +9,5 @@
     <string name="export_filter_user">صارف</string><string name="export_filter_system">سسٹم</string><string name="export_filter_hint">فلٹرز اور تلاش آپ کے انتخاب کو تبدیل نہیں کرتے۔</string>
     <string name="export_no_results">کوئی ایپ ان فلٹرز سے میل نہیں کھاتی۔</string><string name="export_retry">دوبارہ کوشش کریں</string><string name="export_load_failed">ایپس لوڈ نہیں ہو سکیں۔</string><string name="export_empty">کوئی ایپ منتخب نہیں ہے۔</string>
     <plurals name="export_selected_count"><item quantity="one">%d ایپ منتخب ہے</item><item quantity="other">%d ایپس منتخب ہیں</item></plurals><plurals name="export_action_count"><item quantity="one">%d ایپ برآمد کریں</item><item quantity="other">%d ایپس برآمد کریں</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="one">منتخب %d کا جائزہ لیں</item><item quantity="other">منتخب %d کا جائزہ لیں</item></plurals><plurals name="export_hidden_selected_count"><item quantity="one">%d منتخب ایپ فلٹرز سے پوشیدہ ہے</item><item quantity="other">%d منتخب ایپس فلٹرز سے پوشیدہ ہیں</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="one">%d منتخب ایپ فلٹرز سے پوشیدہ ہے</item><item quantity="other">%d منتخب ایپس فلٹرز سے پوشیدہ ہیں</item></plurals>
 </resources>

@@ -33,10 +33,6 @@
         <item quantity="one">Export %d app</item>
         <item quantity="other">Export %d apps</item>
     </plurals>
-    <plurals name="export_review_selected_count">
-        <item quantity="one">Review %d selected</item>
-        <item quantity="other">Review %d selected</item>
-    </plurals>
     <plurals name="export_hidden_selected_count">
         <item quantity="one">%d selected app hidden by filters</item>
         <item quantity="other">%d selected apps hidden by filters</item>

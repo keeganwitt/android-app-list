@@ -9,5 +9,5 @@
     <string name="export_filter_user">ผู้ใช้</string><string name="export_filter_system">ระบบ</string><string name="export_filter_hint">ตัวกรองและการค้นหาจะไม่เปลี่ยนรายการที่คุณเลือก</string>
     <string name="export_no_results">ไม่มีแอปที่ตรงกับตัวกรองเหล่านี้</string><string name="export_retry">ลองอีกครั้ง</string><string name="export_load_failed">โหลดแอปไม่ได้</string><string name="export_empty">ไม่ได้เลือกแอป</string>
     <plurals name="export_selected_count"><item quantity="other">เลือกแล้ว %d แอป</item></plurals><plurals name="export_action_count"><item quantity="other">ส่งออก %d แอป</item></plurals>
-    <plurals name="export_review_selected_count"><item quantity="other">ตรวจสอบ %d รายการที่เลือก</item></plurals><plurals name="export_hidden_selected_count"><item quantity="other">แอปที่เลือก %d รายการถูกซ่อนโดยตัวกรอง</item></plurals>
+    <plurals name="export_hidden_selected_count"><item quantity="other">แอปที่เลือก %d รายการถูกซ่อนโดยตัวกรอง</item></plurals>
 </resources>
